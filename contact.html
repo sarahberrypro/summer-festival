@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Summer Festival</title>
+    <link rel="shortcut icon" href="svg/logo.svg" type="image/svg">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+
+        <i id="burger-icon" onclick="toggleBurgerMenu()" class="fa-solid fa-bars"></i>
+
+        <div id="burger-menu">
+            <div class="container-fluid mt-5">
+                <nav>
+                    <ul>
+                        <li class="text-center">
+                            <a href="index.html">Accueil</a>
+                        </li>
+                        <li class="text-center">
+                            <a href="billetterie.html">Billeterie</a>
+                        </li>
+                        <li class="text-center">
+                            <a href="village.html">Le village</a>
+                        </li>
+                        <li class="text-center">
+                            <a href="contact.html">Nous contacter</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="container-fluid d-flex justify-content-center align-items-center">
+            <div class="row">
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <h1>Contact</h1>
+                    <h3>contact@summerfestival.fr</h3>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container-fluid bg-dark d-flex flex-column justify-content-center text-light align-items-center">
+            <div class="col-11">
+                <h2>Formulaire de contact</h2>
+                <p>Pour toute demande d'information, assistance, réclamation ou simplement pour nous faire part de vos remarques, vous pouvez utiliser le formulaire de contact ci-dessous.</p>
+                <p>Notre équipe s’engage à vous répondre dans les plus brefs délais.</p>
+                <p>Vous pouvez également nous écrire directement à l’adresse suivante : <strong>contact@summerfestival.fr</strong></p>
+            </div>
+        </section>
+
+        <section class="container-fluid bg-secondary d-flex justify-content-center">
+            <form class="col-6">
+                <div class="form-input text-dark border-dark">
+                    <label class="bg-secondary" for="email">Email</label>
+                    <input class="text-dark" name="email" id="email" type="email">
+                </div>
+
+                <div class="form-input text-dark border-dark">
+                    <label class="bg-secondary" for="contact-type">Type</label>
+                    <input class="text-dark" readonly name="contact-type" id="contact-type" type="text" onclick="toggleDropdown('dropdown-contact-type')">
+                    <i class="fa-solid fa-caret-down"></i>
+                    
+                    <div id="dropdown-contact-type" class="dropdown dark flex-column px-2" style="display: none;">
+                        <span onclick="selectContactType('Demande d\'informations')">Demande d'informations</span>
+                        <span onclick="selectContactType('Assistance')">Assistance</span>
+                        <span onclick="selectContactType('Réclamation')">Réclamation</span>
+                        <span onclick="selectContactType('Remarque')">Remarque</span>
+                    </div>
+                </div>
+
+                <div class="form-input text-dark border-dark">
+                    <label class="bg-secondary" for="description">Description</label>
+                    <textarea name="description" id="description"></textarea>
+                </div>
+
+                <div class="d-flex flex-column justify-content-center align-items-center gap-3">
+                    <button onclick="sendMessage(event)" class="button bg-dark text-secondary">Envoyer mon message</button>
+                    <span id="success-message" class="text-dark text-center" style="display: none">Votre message a bien été envoyé !</span>
+                    <span id="error-message" class="text-danger text-center" style="display: none">Veuillez entrer une valeur valide dans tous les champs !</span>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container-fluid bg-primary pb-3">
+            <nav>
+                <ul class="d-flex flex-wrap">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="billetterie.html">Billeterie</a></li>
+                    <li><a href="village.html">Le village</a></li>
+                    <li><a href="contact.html">Nous contacter</a></li>
+                </ul>
+            </nav>
+
+            <nav>
+                <ul class="d-flex flex-wrap">
+                    <li>Mentions légales</li>
+                    <li>Politique de confidentialité</li>
+                    <li>Politique de cookies</li>
+                </ul>
+            </nav>
+
+            <hr>
+
+            <div class="row align-items-center">
+                <div class="follow-us">Suivez-nous</div>
+                <div class="socials">
+                    <img src="svg/facebook.svg" alt="">
+                    <img src="svg/instagram.svg" alt="">
+                    <img src="svg/snapchat.svg" alt="">
+                    <img src="svg/twitter.svg" alt="">
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="copyright">© 2025 SUMMER FESTIVAL - Tous droits réservés</div>
+        </div>
+    </footer>
+
+    <!-- Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.min.js" integrity="sha384-VQqxDN0EQCkWoxt/0vsQvZswzTHUVOImccYmSyhJTp7kGtPed0Qcx8rK9h9YEgx+" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        const selectContactType = (value) => {
+            const input = document.querySelector('#contact-type')
+            input.value = value
+            const dropdown = $('#dropdown-contact-type')
+            dropdown.toggle('')
+        }
+
+        const sendMessage = (e) => {
+            e.preventDefault()
+            const errorMessage = $('#error-message')
+            const successMessage = $('#success-message')
+
+            const contactTypeInput = document.querySelector('#contact-type')
+            const emailInput = document.querySelector('#email')
+            const descriptionInput = document.querySelector('#description')
+            const contactTypeValue = contactTypeInput.value
+            const emailValue = emailInput.value
+            const descriptionValue = descriptionInput.value
+
+            if (contactTypeValue && emailValue && descriptionValue) {
+                contactTypeInput.value = ""
+                emailInput.value = ""
+                descriptionInput.value = ""
+                errorMessage.hide()
+                successMessage.show()
+            } else {
+                successMessage.hide()
+                errorMessage.show()
+            }
+        }
+    </script>
+
+</body>
+
+</html>
